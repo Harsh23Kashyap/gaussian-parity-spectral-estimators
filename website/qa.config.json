@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-119-prefs"],
+  "steps": [
+    {"name": "pick seed 10005 in the primary setting", "actions": [{"click": "#seeds button[data-seed='10005']"}], "expect": [{"text": ["#result", "10005"]}, {"visible": "#bench-gauge svg"}]},
+    {"name": "compare with seed 10002", "actions": [{"select": ["#compare", "10002"]}], "expect": [{"text": ["#compare-line", "Seed 10002"]}]},
+    {"name": "switch to d 10 ratio 4", "actions": [{"select": ["#cell", "d10_r4"]}], "expect": [{"text": ["#setting-h", "d = 10, n / d\\^1.5 = 4"]}, {"count": ["#seeds button", 30]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#motion-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

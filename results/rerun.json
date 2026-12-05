@@ -1,0 +1,41 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv, CPython 3.12.13, numpy 2.2.6 per environment/uv.lock); no new environment build; python -B -E -s with PYTHONDONTWRITEBYTECODE=1 and PYTHONNOUSERSITE=1, so no bytecode cache read or written and no user site packages",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B -E -s -W ignore::RuntimeWarning ./scripts/rerun_clean.py",
+  "./environment/.venv/bin/python -B ./validate/compare_rerun.py"
+ ],
+ "output_dir": "results/rerun-1/extension",
+ "methods_rerun": [
+  "U-statistic (err_ustat)",
+  "naive M_n control (err_naive)",
+  "mechanism measure aniso_perp",
+  "analysis: medians, bootstrap CI, wins, Spearman, verdict"
+ ],
+ "compared": [
+  "trials.jsonl[*].d,k,ratio,n,seed (exact)",
+  "trials.jsonl[*].err_naive",
+  "trials.jsonl[*].err_ustat",
+  "trials.jsonl[*].aniso_perp",
+  "analysis.json.cells.*.* (all numeric fields)",
+  "analysis.json.primary_verdict (exact)",
+  "analysis.json.nonfinite_trials_excluded (exact)"
+ ],
+ "excluded_fields": [
+  "trials.jsonl[*].seconds",
+  "progress.jsonl t (timestamps)"
+ ],
+ "tolerances": {
+  "err_naive, err_ustat, aniso_perp, analysis numeric fields": 1e-08,
+  "identity fields, verdict, counts": "exact"
+ },
+ "rows_compared": 180,
+ "max_abs_deviation_trials": 0.0,
+ "max_abs_deviation_analysis": 0.0,
+ "rerun_primary": {
+  "median_diff": 0.12200753732277456,
+  "verdict": "supported"
+ },
+ "matched": true,
+ "differences": []
+}

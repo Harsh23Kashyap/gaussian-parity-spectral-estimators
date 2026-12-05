@@ -1,0 +1,274 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/trials.jsonl": "d11d9da745d178a15f191e7e363eea4eb06b6dce7122c8859d2dea3b0a8061c7",
+  "results/extension/analysis.json": "d64f38a5397759fe3b06497e3848edb7102673abbc2939cae8f240a63b93817b",
+  "results/extension/progress.jsonl": "710d1f2a2333b41118c2e24c0476360e5ac3ba570b569997e8c9f001efcb82a1",
+  "results/receipts/analysis.json.gz": "7af3a1e01a95a427b8abbe0fa9846f695434c772a68ab93ccc09187160bfeee6",
+  "results/freeze.json": "890aa68bfae0ed88860fb91be95261fa415bb6cb42b8b32685f51b6edbd4e8f1"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "trials.jsonl sha256 equals the hash in the analysis receipt",
+   "ok": true,
+   "detail": "d11d9da745d178a15f191e7e363eea4eb06b6dce7122c8859d2dea3b0a8061c7"
+  },
+  {
+   "name": "analysis.json equals the analysis receipt stdout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis receipt exit code 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed files unchanged since freeze.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl: 6 cells, 30 done each, protocol order",
+   "ok": true,
+   "detail": "6 lines"
+  },
+  {
+   "name": "row count is 180 (6 cells x 30 seeds)",
+   "ok": true,
+   "detail": "180 rows"
+  },
+  {
+   "name": "rows in protocol run order (cell order, then seed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate (d, ratio, seed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "membership: each cell has exactly seeds 10000 to 10029",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: no dev seed in the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: n = round(ratio * d^1.5) and k = 3 in every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "non-finite count matches analysis.json",
+   "ok": true,
+   "detail": "0 non-finite"
+  },
+  {
+   "name": "errors lie in [0, 1] (projector difference operator norm)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis.json lists the same 6 cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d10_r4: recomputed counts, medians, CI, wins and Spearman match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d10_r4: wins + losses = n_seeds (no ties)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d10_r8: recomputed counts, medians, CI, wins and Spearman match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d10_r8: wins + losses = n_seeds (no ties)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d20_r4: recomputed counts, medians, CI, wins and Spearman match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d20_r4: wins + losses = n_seeds (no ties)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d20_r8: recomputed counts, medians, CI, wins and Spearman match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d20_r8: wins + losses = n_seeds (no ties)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d30_r4: recomputed counts, medians, CI, wins and Spearman match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d30_r4: wins + losses = n_seeds (no ties)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d30_r8: recomputed counts, medians, CI, wins and Spearman match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "d30_r8: wins + losses = n_seeds (no ties)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary verdict recomputed from the protocol rules matches",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "primary verdict unchanged with bootstrap seed 12345",
+   "ok": true,
+   "detail": "CI [0.0896, 0.1433]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: shuffle all 180 rows",
+   "rejected": true,
+   "rejected_without_hash_checks": true
+  },
+  {
+   "name": "score change: +0.02 on err_ustat of the primary median row",
+   "rejected": true,
+   "rejected_without_hash_checks": true
+  },
+  {
+   "name": "membership change: primary seed 10000 replaced by dev seed 2000",
+   "rejected": true,
+   "rejected_without_hash_checks": true
+  },
+  {
+   "name": "membership change: drop one primary row",
+   "rejected": true,
+   "rejected_without_hash_checks": true
+  },
+  {
+   "name": "label flip: swap naive and ustat errors in one primary row",
+   "rejected": true,
+   "rejected_without_hash_checks": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.12200753732277456,
+  "primary_ci95": [
+   0.09091480756625425,
+   0.14333445010833953
+  ],
+  "primary_verdict": "supported",
+  "cells": {
+   "d10_r4": {
+    "n_seeds": 30,
+    "n": 126,
+    "median_err_naive": 0.9633690349918601,
+    "median_err_ustat": 0.9172952249375497,
+    "median_diff": 0.0043406499753140815,
+    "ci95": [
+     -0.0036582186522416404,
+     0.08557671832305247
+    ],
+    "ustat_wins": 17,
+    "naive_wins": 13,
+    "spearman_aniso_vs_diff": 0.10300333704115684
+   },
+   "d10_r8": {
+    "n_seeds": 30,
+    "n": 253,
+    "median_err_naive": 0.7212948821235716,
+    "median_err_ustat": 0.6038353675069241,
+    "median_diff": 0.07538886078896459,
+    "ci95": [
+     0.056861748648648736,
+     0.10641412802993999
+    ],
+    "ustat_wins": 29,
+    "naive_wins": 1,
+    "spearman_aniso_vs_diff": 0.2511679644048943
+   },
+   "d20_r4": {
+    "n_seeds": 30,
+    "n": 358,
+    "median_err_naive": 0.9840647949074135,
+    "median_err_ustat": 0.9525041836059875,
+    "median_diff": 0.0059289213566181,
+    "ci95": [
+     -0.0016071645659607725,
+     0.031148732564348303
+    ],
+    "ustat_wins": 17,
+    "naive_wins": 13,
+    "spearman_aniso_vs_diff": 0.35884315906562847
+   },
+   "d20_r8": {
+    "n_seeds": 30,
+    "n": 716,
+    "median_err_naive": 0.7283302844219479,
+    "median_err_ustat": 0.6000866908925007,
+    "median_diff": 0.12001379847650442,
+    "ci95": [
+     0.08446060007194744,
+     0.15326584865765858
+    ],
+    "ustat_wins": 30,
+    "naive_wins": 0,
+    "spearman_aniso_vs_diff": 0.42691879866518356
+   },
+   "d30_r4": {
+    "n_seeds": 30,
+    "n": 657,
+    "median_err_naive": 0.9759654561141513,
+    "median_err_ustat": 0.9331718802898078,
+    "median_diff": 0.0426430910351937,
+    "ci95": [
+     0.015713559241660013,
+     0.06624511321622278
+    ],
+    "ustat_wins": 24,
+    "naive_wins": 6,
+    "spearman_aniso_vs_diff": 0.06918798665183537
+   },
+   "d30_r8": {
+    "n_seeds": 30,
+    "n": 1315,
+    "median_err_naive": 0.6482439080494118,
+    "median_err_ustat": 0.5261151043877765,
+    "median_diff": 0.12200753732277456,
+    "ci95": [
+     0.09091480756625425,
+     0.14333445010833953
+    ],
+    "ustat_wins": 30,
+    "naive_wins": 0,
+    "spearman_aniso_vs_diff": 0.40556173526140155
+   }
+  }
+ }
+}

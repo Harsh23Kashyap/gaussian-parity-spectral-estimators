@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Naive versus U-statistic subspace recovery for Gaussian 3-parity</title>
+  <meta name="description" content="An independent numerical check of one prediction in The Generative Leap: the U-statistic against the naive estimator on Gaussian 3-parity.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="sheet" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <p class="kicker">An independent study of a theory paper by Damian, Lee and Bruna</p>
+          <h1 id="question">At small dimension, does the paper's U-statistic recover a hidden 3-parity subspace better than the naive estimator?</h1>
+          <p>The paper proves that its U-statistic recovers the index space of a Gaussian multi-index model with fewer samples than the naive estimator Phi Phi^T. For 3-parity that is of order d^1.5 samples against d^(5/3). The paper has no experiments, so we ran one.</p>
+          <dl class="pair-list headline">
+            <div><dt>Finding at d = 30, n = 1315</dt><dd>Median over 30 paired seeds of naive error minus U-statistic error: <span class="fig">0.122</span>, 95% CI [<span class="fig">0.091</span>, <span class="fig">0.143</span>]</dd></div>
+            <div><dt>Control at the same setting</dt><dd>Median error, naive estimator <span class="fig">0.648</span>, U-statistic <span class="fig">0.526</span>, same samples and metric</dd></div>
+          </dl>
+          <p><a class="button" href="#bench">Open the seed bench</a></p>
+        </div>
+        <figure class="sheet lead-figure" aria-labelledby="lead-caption">
+          <div id="lead-gauge"></div>
+          <figcaption id="lead-caption"></figcaption>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section class="sheet half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: sample complexity for any Gaussian multi-index model (theory only)</h2>
+          <p>Damian, Lee and Bruna ask how many samples are needed to find the low-dimensional subspace that a label depends on, when inputs are Gaussian in d dimensions and nothing else about the link is assumed. They define a generative leap exponent k* for each model and prove that a spectral method recovers the subspace once n is of order d^(k*/2), and that no low-degree method can do better.</p>
+          <p>The method in plain terms: map each label through a Hermite kernel, build a matrix from pairs of distinct samples (a U-statistic, so no sample is paired with itself), and take its top eigenvectors. The naive estimator Phi Phi^T keeps the self-pairs. The paper shows the self-pair, or diagonal, terms add noise that raises the naive estimator's requirement. For Gaussian r-parity, k* = r.</p>
+          <p>The paper reports no figures, tables or code. We read 12 of 38 pages closely and skimmed 26.</p>
+          <h3>Our reproduction check: Gaussian 2-parity, where the paper predicts no gap</h3>
+          <p>With no reported numbers to match, the reproduction checks the predicted ordering and scaling direction. On a small development slice of 2-parity runs, both estimators' errors fell as n grew, the U-statistic error dropped below the sealed bound, and the curves at two dimensions lined up in n / d. All three sealed checks held. So the implementation behaves as predicted where no gap is expected. That does not test the rate itself.</p>
+        </section>
+
+        <section class="sheet half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our extension: Gaussian 3-parity at d = 30, n = 1315, 30 fresh seeds</h2>
+          <p>Sealed before the run: the median paired difference must be at least 0.10 and its 95% CI lower bound above 0. Result: median 0.122, CI [0.091, 0.143]. Verdict: supported.</p>
+          <p>The U-statistic had the lower error in 30 of 30 seeds. With 0 of 30 seeds going the other way, below the sealed floor of 10 discordant seeds, that count is not used as evidence.</p>
+          <p>Mechanism check: across the 30 seeds, the Spearman correlation between the off-subspace part of the diagonal term and the paired difference was 0.406. The sign matches the mechanism; no significance threshold was set.</p>
+          <h3>Other settings: d = 10, 20 and 30 at n / d^1.5 = 8 and 4, 30 seeds each</h3>
+          <ul class="cells">
+            <li>n / d^1.5 = 8: d = 10, 0.075 [0.057, 0.106]; d = 20, 0.120 [0.084, 0.153]; d = 30, 0.122</li>
+            <li>n / d^1.5 = 4: d = 10, 0.004 [-0.004, 0.086]; d = 20, 0.006 [-0.002, 0.031]; d = 30, 0.043 [0.016, 0.066]</li>
+          </ul>
+          <p>At ratio 8 the gap rises from d = 10 to d = 20 and then stays flat to d = 30, so these sizes show a finite-d advantage, not the paper's exponent gap. At ratio 4 the CIs at d = 10 and d = 20 include 0.</p>
+          <h3>Checks on this run</h3>
+          <p>180 of 180 trials finished with 0 non-finite errors. A validator that imports no project code passed 28 of 28 checks and rejected 5 of 5 corrupted copies of the trial file. A clean rerun matched 180 of 180 trials with maximum deviation 0.0.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="sheet bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Seed bench: one seed's two errors, at the setting you pick</h2>
+        <p class="muted">Each seed is one draw of n samples. Both estimators see the same samples; the error is ||Pi_hat minus Pi_star||_op on the top 3 eigenvectors, which equals the sine of the largest angle between the recovered and true subspaces.</p>
+        <div class="bench-controls">
+          <label for="cell">Setting</label>
+          <select id="cell"></select>
+          <label for="compare">Compare with seed</label>
+          <select id="compare"></select>
+        </div>
+        <h3 id="setting-h"></h3>
+        <div class="bench-body">
+          <div class="seed-list-wrap">
+            <p class="muted" id="seeds-label">Seeds in this setting</p>
+            <div id="seeds" class="seed-list" role="group" aria-labelledby="seeds-label"></div>
+            <div class="play-row">
+              <button id="play" type="button">Step through seeds</button>
+              <p id="playstate" class="muted" aria-live="polite">paused</p>
+            </div>
+            <p id="motion-note" class="muted" hidden>Reduced motion is on, so step-through is off. Pick seeds by hand.</p>
+          </div>
+          <div class="evidence">
+            <div id="bench-gauge"></div>
+            <dl id="sheet" class="pair-list"></dl>
+            <p id="compare-line" class="compare-line"></p>
+            <button id="export" type="button" class="primary">Export this seed record (JSON)</button>
+            <p class="muted small">The file carries the data hash and claim ids; website/tools/check_export.py checks it against the saved trials.</p>
+          </div>
+        </div>
+        <figure class="strip-figure">
+          <figcaption id="strip-caption"></figcaption>
+          <div class="scroll-region" role="region" aria-label="Paired-difference strip" tabindex="0">
+            <div id="strip"></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="details-block" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits and sources</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>Fresh NumPy implementation of the paper's Algorithm 1 with kernel K(y, y') = y y'. The naive estimator Phi Phi^T and the U-statistic differ only by the diagonal term D / n^2. Errors are measured on the top 3 eigenvectors. The primary setting and the cohort of 30 seeds were fixed on development seeds before the protocol was sealed; the reported runs use fresh seeds.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>The primary setting was chosen on development seeds, which favours a gap; the reported numbers use 30 fresh seeds.</li>
+            <li>The naive control is untuned. A shrunk or diagonal-corrected naive estimator was not tested and might close part of the gap.</li>
+            <li>Only one kernel, only 3-parity and only d up to 30. The paper's rates are asymptotic with untracked constants, so a finite-d gap is consistent with the paper but does not test its exponents.</li>
+            <li>This is a reimplementation, not the authors' code, since none was released.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence and what was not run</summary>
+          <p>Evidence labels: actual local execution, locally frozen protocol, separately implemented local validation, clean rerun. Not run: a rerun on a different BLAS build, an independent reimplementation of the estimators, and a novelty search.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Alex Damian, Jason D. Lee, Joan Bruna, "The Generative Leap: Sharp Sample Complexity for Efficiently Learning Gaussian Multi-Index Models", arXiv 2506.05500v1, <a href="https://arxiv.org/abs/2506.05500v1">arxiv.org/abs/2506.05500v1</a>, CC BY 4.0. Data: synthetic Gaussian inputs drawn by the experiment. Design review method: unslop by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "The Generative Leap: Sharp Sample Complexity for Efficiently Learning Gaussian Multi-Index Models"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

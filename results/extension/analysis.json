@@ -1,0 +1,90 @@
+{
+ "cells": {
+  "d10_r4": {
+   "n_seeds": 30,
+   "n": 126,
+   "median_err_naive": 0.9633690349918601,
+   "median_err_ustat": 0.9172952249375497,
+   "median_diff": 0.0043406499753140815,
+   "ci95": [
+    -0.0036582186522416404,
+    0.08557671832305247
+   ],
+   "ustat_wins": 17,
+   "naive_wins": 13,
+   "spearman_aniso_vs_diff": 0.10300333704115683
+  },
+  "d10_r8": {
+   "n_seeds": 30,
+   "n": 253,
+   "median_err_naive": 0.7212948821235716,
+   "median_err_ustat": 0.6038353675069241,
+   "median_diff": 0.07538886078896459,
+   "ci95": [
+    0.056861748648648736,
+    0.10641412802993999
+   ],
+   "ustat_wins": 29,
+   "naive_wins": 1,
+   "spearman_aniso_vs_diff": 0.2511679644048943
+  },
+  "d20_r4": {
+   "n_seeds": 30,
+   "n": 358,
+   "median_err_naive": 0.9840647949074135,
+   "median_err_ustat": 0.9525041836059875,
+   "median_diff": 0.0059289213566181,
+   "ci95": [
+    -0.0016071645659607725,
+    0.031148732564348303
+   ],
+   "ustat_wins": 17,
+   "naive_wins": 13,
+   "spearman_aniso_vs_diff": 0.35884315906562847
+  },
+  "d20_r8": {
+   "n_seeds": 30,
+   "n": 716,
+   "median_err_naive": 0.7283302844219479,
+   "median_err_ustat": 0.6000866908925007,
+   "median_diff": 0.12001379847650442,
+   "ci95": [
+    0.08446060007194744,
+    0.15326584865765858
+   ],
+   "ustat_wins": 30,
+   "naive_wins": 0,
+   "spearman_aniso_vs_diff": 0.4269187986651835
+  },
+  "d30_r4": {
+   "n_seeds": 30,
+   "n": 657,
+   "median_err_naive": 0.9759654561141513,
+   "median_err_ustat": 0.9331718802898078,
+   "median_diff": 0.0426430910351937,
+   "ci95": [
+    0.015713559241660013,
+    0.06624511321622278
+   ],
+   "ustat_wins": 24,
+   "naive_wins": 6,
+   "spearman_aniso_vs_diff": 0.06918798665183537
+  },
+  "d30_r8": {
+   "n_seeds": 30,
+   "n": 1315,
+   "median_err_naive": 0.6482439080494118,
+   "median_err_ustat": 0.5261151043877765,
+   "median_diff": 0.12200753732277456,
+   "ci95": [
+    0.09091480756625425,
+    0.14333445010833953
+   ],
+   "ustat_wins": 30,
+   "naive_wins": 0,
+   "spearman_aniso_vs_diff": 0.40556173526140155
+  }
+ },
+ "nonfinite_trials_excluded": 0,
+ "primary_verdict": "supported"
+}

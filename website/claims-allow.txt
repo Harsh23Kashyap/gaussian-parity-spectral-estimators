@@ -1,0 +1,9 @@
+# Structural numbers, not results
+# 1: "Algorithm 1", the paper section name
+1
+# 2: the exponent d^(k*/2) in the paper's rate
+2
+# 2506: arXiv identifier 2506.05500
+2506
+# 4.0: license version CC BY 4.0
+4.0

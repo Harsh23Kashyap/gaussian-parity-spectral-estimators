@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/study-119-d30_r8-seed-10000.json"
+exit 0
+export check PASS
+

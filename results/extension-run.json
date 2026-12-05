@@ -1,0 +1,15 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python -W ignore::RuntimeWarning ./scripts/run_extension.py; then ./environment/.venv/bin/python ./scripts/analyze.py (each wrapped in prt.integrity.run_with_receipt)",
+ "started": "2026-12-01T20:30:58Z",
+ "finished": "2026-12-01T20:31:52Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/trials.jsonl",
+  "results/extension/progress.jsonl",
+  "results/extension/analysis.json",
+  "results/receipts/extension.json.gz",
+  "results/receipts/analysis.json.gz"
+ ],
+ "receipts": 2
+}

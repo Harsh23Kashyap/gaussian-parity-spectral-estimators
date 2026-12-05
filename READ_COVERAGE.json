@@ -1,0 +1,65 @@
+{
+ "paper": {
+  "title": "The Generative Leap: Sharp Sample Complexity for Efficiently Learning Gaussian Multi-Index Models",
+  "version": "arXiv 2506.05500v1",
+  "url": "https://arxiv.org/abs/2506.05500v1",
+  "pdf_sha256": "5831f63dfb0d654c362f1ecdcee134be2c3f5e195fad6a28fc515b5e475febca"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (incl. Related Works, Notation)",
+  "2 The Leap Decomposition (preliminaries, definitions of k(S), leap decomposition, generative leap exponent)",
+  "4 Upper Bound via Hermite Kernel U-Statistic (4.1 iterating over leaps, 4.2 fine grained analysis, Algorithms 1 and 2)",
+  "5.1 Polynomial and Threshold Functions (Proposition on generative leaps, Gaussian parity)",
+  "6 Conclusions"
+ ],
+ "sections_skimmed": [
+  "2 remainder (information leap comparison)",
+  "3 Computational Lower Bounds",
+  "5.2 Piecewise Linear Functions and later case studies",
+  "References",
+  "Appendices A to D (proofs)"
+ ],
+ "pages_total": 38,
+ "pages_read": 12,
+ "pages_skimmed": 26,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  9,
+  10,
+  11,
+  12,
+  14
+ ],
+ "figures_total": 0,
+ "figures_inspected": [],
+ "tables_total": 0,
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Appendices A to D, pages 19 to 38",
+   "reason": "proofs; the reproduced claim is the stated rate of Theorem 2, Corollary 1 and Theorem 3, not the proof"
+  },
+  {
+   "path": "Section 3, page 7",
+   "reason": "low-degree lower bound; not reproduced"
+  }
+ ],
+ "open_questions": [
+  "The constant C(P,K) is not given, so at small d the threshold location n = C d^(k/2) is only identifiable up to a constant; the test is whether curves for different d collapse when plotted against n / d^(k/2).",
+  "The kernel K for parity labels in {-1,1}: the paper notes a label transform is affine for binary labels, so K(y,y') = y y' is a valid choice; whether an RBF kernel changes anything here is untested.",
+  "Subspace distance definition: operator norm of projector difference; the eigenvector count s equals r for one-leap parity."
+ ]
+}

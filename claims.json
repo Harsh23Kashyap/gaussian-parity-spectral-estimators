@@ -1,0 +1,196 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At Gaussian 3-parity with d = 30 and n = 1315, the median over 30 paired seeds of naive error minus U-statistic error was 0.122, with a bootstrap 95% CI of [0.091, 0.143].",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/cells/d30_r8/median_diff",
+    "results/extension/analysis.json#/cells/d30_r8/ci95",
+    "results/extension/analysis.json#/cells/d30_r8/n_seeds",
+    "results/extension/analysis.json#/cells/d30_r8/n"
+   ],
+   "display_values": [
+    "3",
+    "30",
+    "1315",
+    "0.122",
+    "95%",
+    "0.091",
+    "0.143"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The sealed target was a median of at least 0.10 with the CI lower bound above 0, and the verdict is supported.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Primary endpoint",
+    "results/extension/analysis.json#/primary_verdict",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "0.10",
+    "0"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Median error over 30 seeds: naive estimator 0.648, U-statistic 0.526.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/cells/d30_r8/median_err_naive",
+    "results/extension/analysis.json#/cells/d30_r8/median_err_ustat"
+   ],
+   "display_values": [
+    "30",
+    "0.648",
+    "0.526"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The U-statistic had the lower error in 30 of 30 seeds; with 0 of 30 discordant, below the sealed floor of 10, the sign count is not used as evidence.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/cells/d30_r8/ustat_wins",
+    "results/extension/analysis.json#/cells/d30_r8/naive_wins",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": [
+    "30",
+    "0",
+    "10"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The Spearman correlation across 30 seeds between the off-subspace anisotropic diagonal term and the paired error difference was 0.406, with no significance threshold set.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/cells/d30_r8/spearman_aniso_vs_diff"
+   ],
+   "display_values": [
+    "30",
+    "0.406"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "At n / d^1.5 = 8 the median gap was 0.075 [0.057, 0.106] at d = 10, 0.120 [0.084, 0.153] at d = 20 and 0.122 at d = 30.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/cells/d10_r8/median_diff",
+    "results/extension/analysis.json#/cells/d10_r8/ci95",
+    "results/extension/analysis.json#/cells/d20_r8/median_diff",
+    "results/extension/analysis.json#/cells/d20_r8/ci95"
+   ],
+   "display_values": [
+    "1.5",
+    "8",
+    "0.075",
+    "0.057",
+    "0.106",
+    "10",
+    "0.120",
+    "0.084",
+    "0.153",
+    "20",
+    "0.122",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "At n / d^1.5 = 4 the median gap was 0.004 [-0.004, 0.086] at d = 10, 0.006 [-0.002, 0.031] at d = 20 and 0.043 [0.016, 0.066] at d = 30.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/cells/d10_r4/median_diff",
+    "results/extension/analysis.json#/cells/d10_r4/ci95",
+    "results/extension/analysis.json#/cells/d20_r4/median_diff",
+    "results/extension/analysis.json#/cells/d20_r4/ci95",
+    "results/extension/analysis.json#/cells/d30_r4/median_diff",
+    "results/extension/analysis.json#/cells/d30_r4/ci95"
+   ],
+   "display_values": [
+    "1.5",
+    "4",
+    "0.004",
+    "-0.004",
+    "0.086",
+    "10",
+    "0.006",
+    "-0.002",
+    "0.031",
+    "20",
+    "0.043",
+    "0.016",
+    "0.066",
+    "30"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "180 of 180 trials finished with 0 non-finite errors.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run.json",
+    "results/extension/analysis.json#/nonfinite_trials_excluded"
+   ],
+   "display_values": [
+    "180",
+    "0"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A validator that imports no project code passed 28 of 28 checks and rejected 5 of 5 corrupted copies of the trial file.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "28",
+    "5"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun in the same locked environment matched 180 of 180 trials with a maximum absolute deviation of 0.0 and the same verdict.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/rows_compared",
+    "results/rerun.json#/max_abs_deviation_trials",
+    "results/rerun.json#/rerun_primary/verdict"
+   ],
+   "display_values": [
+    "180",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The paper was read at quick depth: 12 of 38 pages read, 26 skimmed.",
+   "label": "actual local execution",
+   "evidence": [
+    "READ_COVERAGE.json"
+   ],
+   "display_values": [
+    "12",
+    "38",
+    "26"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Not run: a rerun on a different BLAS build, an independent reimplementation of the estimators, and a novelty search.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#Rerun tolerance",
+    "CONTINUATION.md"
+   ],
+   "display_values": []
+  }
+ ]
+}
